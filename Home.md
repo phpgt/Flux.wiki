@@ -28,4 +28,8 @@ This design decision leads to a number of limitations compared to other librarie
 - Only clicking a link or submitting a form will trigger Turbo; Turbo will not get invoked on actions that aren't available to plain HTTP. For example, Turbo will not send an HTTP request due to a mouse hover event or key press.
 - Responses of the fetched pages are expected to be full pages by default - partial page renders are not the expectation, and violates plain HTTP usage.
 
+## The name "turbo" is used elsewhere!
+
+There used to be a library called _TurboLinks_, which heavily inspired the development decisions of Turbo, but since its demise it was deemed appropriate to name this library in homage to that. There are now plenty of JavaScript libraries calling themselves "Turbo", but as this library isn't expected to be used outside of the context of WebEngine development, the word turbo seems perfectly apt, as it takes the regular HTTP requests and responses and makes them faster, like a turbo charged engine.
+
 [fetch]: https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API
