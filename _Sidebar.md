@@ -1,5 +1,6 @@
 + [[Home]]
 + [[Installing]]
++ [[List of turbo attributes]]
 + [[Button click updates]]
 + [[Replacing form contents on submit]]
 + [[Live element updates]]
