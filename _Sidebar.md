@@ -1,0 +1,7 @@
++ [[Home]]
++ [[Installing]]
++ [[Button click updates]]
++ [[Replacing form contents on submit]]
++ [[Live element updates]]
++ [[Search autocomplete]]
++ [[Custom JavaScript hooks]]
