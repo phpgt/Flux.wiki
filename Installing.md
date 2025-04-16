@@ -23,6 +23,15 @@ import "@phpgt/turbo";
 
 This is typically done in your main script. In WebEngine applications, this is found in the file `script/script.es6`.
 
+#### Importing with debug support
+
+If you're contributing to Turbo, it's useful to enable debugging. To do that, import with the following line prepended to the typical import line:
+
+```es6
+import { TurboDebug } from "@phpgt/turbo";
+import "@phpgt/turbo";
+```
+
 ### Option 2: Importing in HTML
 
 If you don't use a build system, it's possible to import the script directly. You will need to copy a file into a location that is served by your web server. The file is located in `node_modules/@phpgt/turbo/dist/turbo.js`.
