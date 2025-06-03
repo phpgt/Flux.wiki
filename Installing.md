@@ -3,7 +3,7 @@
 package.json is a file in your project’s root directory that:
 
 + Describes your project (name, version, etc.)
-+ Lists dependencies (like Turbo)
++ Lists client-side dependencies (like Turbo)
 + Defines scripts (e.g. `npm run build`)
 + Configures build/test tools
 
