@@ -1,36 +1,65 @@
-Turbo is a minimalist JavaScript library that's shipped by default with [WebEngine]. Its purpose is to allow developers to build applications that follow basic HTTP principles, but gain the speed and usability of a single page application (SPA).
+Flux gives server-rendered applications a _fluid user experience_ without asking us to abandon plain HTML forms, links, and full-page responses.
 
-To use Turbo, convert a "regular" HTML form into a _turbo form_ by adding the `data-turbo` attribute:
+Flux respects Hypermedia - if your page is HTML, you should always serve HTML pages to the browser, without the need for computer languages like JSON to update the page state.
+
+> [!IMPORTANT]
+> Flux is built as a standalone library, but the main intention is to be used with PHP.GT/WebEngine - Flux is shipped by default in WebEngine applications. 
+> All examples and server-side code **use plain PHP**, but any language or framework could be used.
+> For more information about how WebEngine takes full advantage of Flux, see https://www.php.gt/docs/webengine/flux/
+
+In this guide, we will start with a simple form, then steadily add more of Flux's behaviour until we have covered the whole library. The examples in this repository all follow the same idea: we keep rendering complete HTML on the server, and Flux automatically swaps the right part of the page in the browser.
+
+## What we'll build up to
+
+- Background form submissions using ordinary `<form>` elements.
+- Scoped page updates using `data-flux` directives.
+- Link navigation without a full-page refresh.
+- Live polling regions that keep themselves up to date.
+- Autosave, attribute refreshes, and request rate limiting.
+- Reattaching our own JavaScript event handlers after Flux swaps DOM elements.
+
+> [!NOTE]
+> Flux expects the server response to be a full HTML document. We do not need to build bespoke JSON APIs or partial templates just to use it.
+
+## The guiding idea
+
+Flux is a progressive enhancement library - it enhances normal client/server browser usage rather than replacing it.
+
+- A Flux form is still a real form, that still makes the same POST request to your server-side code.
+- A Flux link is still a real link, that still makes the same GET request.
+- A live region is still rendered by the server, without having to change any server-side code.
+
+That means our application should be written to work without JavaScript first, and then Flux will automatically enhance the user experience to make it more fluid.
+
+## Where to go next
+
+- [[Installing]]
+- [[Your first Flux form]]
+- [[Updating part of the page]]
+- [[Coordinating multiple updates]]
+- [[Link navigation]]
+- [[Live updates]]
+- [[Autosave and background submits]]
+- [[Rate limiting]]
+- [[JavaScript hooks and debugging]]
+- [[List of flux attributes]]
+- [[Examples]]
+
+## Quick preview
 
 ```html
-<form method="post" data-turbo>
-	<label>
-		<span>Your name</span>
-		<input name="name" required />
-	</label>
-	<label>
-		<span>Your email address</span>
-		input name="email" type="email" required />
-	</label>
-	<button name="do" value="submit">Submit</button>
+<form method="post" data-flux="update-inner">
+	<output>0</output>
+	<button name="do" value="increment" data-flux="submit">Increment</button>
 </form>
+
+<textarea>Type something into this textarea - the state will be persisted after clicking the increment button above.</textarea>
 ```
 
-When the above form submits, because it has been marked with the `data-turbo` attribute, the default submit behaviour will be suppressed, and a [background fetch][fetch] will be emitted instead. When the fetch completes, the default behaviour is to replace the form with the form's counterpart on the new HTML document (after submitting the page), but other behaviours can be configured.
+Here we let the button submit in the background, then tell Flux to replace only the form's inner HTML with the matching form from the returned document. The textarea on the page is just for show - without Flux, clicking the button would cause a full-page refresh, losing any state within the textarea.
 
-## Limitations compared to other libraries
+Scale this up to a full fledged web application, and you can imagine many forms with multiple live-updating elements, all working with the richness of a Single Page Application. 
 
-PHP.Gt/Turbo aims to incentivise developers to use plain HTTP techniques, so web applications will technically work without any JavaScript or CSS enabled. This promotes simple development techniques and as a result, the full development experience is simplified.
+---
 
-This design decision leads to a number of limitations compared to other libraries:
-
-- GET and POST are the only methods available to you as a web developer. This library doesn't change that.
-- Only clicking a link or submitting a form will trigger Turbo; Turbo will not get invoked on actions that aren't available to plain HTTP. For example, Turbo will not send an HTTP request due to a mouse hover event or key press.
-- Responses of the fetched pages are expected to be full pages by default - partial page renders are not the expectation, and violates plain HTTP usage.
-
-## The name "turbo" is used elsewhere!
-
-There used to be a library called _TurboLinks_, which heavily inspired the development decisions of Turbo, but since its demise it was deemed appropriate to name this library in homage to that. There are now plenty of JavaScript libraries calling themselves "Turbo", but as this library isn't expected to be used outside of the context of WebEngine development, the word turbo seems perfectly apt, as it takes the regular HTTP requests and responses and makes them faster, like a turbo charged engine.
-
-[WebEngine]: https://www.php.gt/webengine/
-[fetch]: https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API
+Start by [[Installing]], so the library is loaded correctly before we add any directives.

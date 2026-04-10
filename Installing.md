@@ -1,53 +1,52 @@
-## Add Turbo to your `package.json`
+Before we can use Flux, we need to load it into the browser as an ES module.
 
-package.json is a file in your project’s root directory that:
+## Install from npm
 
-+ Describes your project (name, version, etc.)
-+ Lists client-side dependencies (like Turbo)
-+ Defines scripts (e.g. `npm run build`)
-+ Configures build/test tools
+Add the package to the project:
 
-It is used by tools such as npm, yarn, pnpm.
-
-To add Turbo to your `package.json` dependencies, run `npm install github:phpgt/Turbo`. You can also install a specific version by adding the version to the command, for example `npm install "github:phpgt/Turbo#v1.2.3"` will install version 1.2.3.
-
-## Include Turbo in your project
-
-### Option 1: Importing as an ES module
-
-Whatever build system you use, to start using all of Turbo's functionality, import it into your JavaScript by using the `import` tag:
-
-```es6
-import "@phpgt/turbo";
+```bash
+npm install github:phpgt/Flux
 ```
 
-This is typically done in your main script. In WebEngine applications, this is found in the file `script/script.es6`.
+If we want a specific release, we can pin the tag:
 
-#### Importing with debug support
-
-If you're contributing to Turbo, it's useful to enable debugging. To do that, import with the following line prepended to the typical import line:
-
-```es6
-import { TurboDebug } from "@phpgt/turbo";
-import "@phpgt/turbo";
+```bash
+npm install "github:phpgt/Flux#v1.2.3"
 ```
 
-### Option 2: Importing in HTML
+## Import Flux in JavaScript
 
-If you don't use a build system, it's possible to import the script directly. You will need to copy a file into a location that is served by your web server. The file is located in `node_modules/@phpgt/turbo/dist/turbo.js`.
+In most projects, we will import Flux from the main browser entry point:
 
-Once the `turbo.js` file is copied into a public web directory, import Turbo as an ES module by adding the following script in your HTML:
+```js
+import "@phpgt/flux";
+```
+
+The package exports `src/main.es6`, which creates a `new Flux()` instance immediately. As soon as the script runs, Flux scans the page for any elements with `data-flux`.
+
+## Import Flux directly in HTML
+
+If we are not bundling JavaScript, we can serve the built file directly from `node_modules/@phpgt/flux/dist/flux.js`:
 
 ```html
-<script type="module" src="/turbo.js" defer></script>
+<script type="module" src="/flux.js" defer></script>
 ```
 
-### Check your JavaScript console for `Turbo enabled`
+## Turn on debug mode when developing Flux itself
 
-If everything has gone well, you should see the message `Turbo enabled` in your browser's JavaScript console.
+There is no runtime configuration object for normal usage, but there is a debug export that enables internal logging:
 
-## Add `data-turbo` attributes to start using the library
+```js
+// Add this FluxDebug line above your usual import to enable debug mode.
+import { FluxDebug } from "@phpgt/flux";
+import "@phpgt/flux";
+```
 
-There is no configuration to start using Turbo. Add `data-turbo` attributes to the elements you want to enhance, and the library will automatically set everything up for you.
+With that import in place, Flux logs extra detail to the console while it initialises and reattaches behaviour.
 
-See the next page for a [[list of turbo attributes]].
+> [!INFO]
+> Flux inserts a `<style id="flux-style">` tag when it starts, for minimal hiding/showing of controlled elements. In the browser tests, that is used as the signal that initialisation has completed.
+
+---
+
+Now that the script is loaded, let's build [[your first Flux form]].
