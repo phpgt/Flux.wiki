@@ -31,20 +31,6 @@ Flux is a progressive enhancement library - it enhances normal client/server bro
 
 That means our application should be written to work without JavaScript first, and then Flux will automatically enhance the user experience to make it more fluid.
 
-## Where to go next
-
-- [[Installing]]
-- [[Your first Flux form]]
-- [[Updating part of the page]]
-- [[Coordinating multiple updates]]
-- [[Link navigation]]
-- [[Live updates]]
-- [[Autosave and background submits]]
-- [[Rate limiting]]
-- [[JavaScript hooks and debugging]]
-- [[List of flux attributes]]
-- [[Examples]]
-
 ## Quick preview
 
 ```html
