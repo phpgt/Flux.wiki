@@ -22,15 +22,14 @@ Flux is not limited to one target at a time. If multiple elements on the current
 
 When either form submits, Flux parses the new HTML document once and refreshes every registered target that applies to that kind of response.
 
-## Why this is useful
+## Respect hypermedia
 
-We can keep our server code simple:
+By building our app with traditional server-rendered techniques, we can keep our server code simple, predictable, traceable, and testable.
 
 - update state on the server
 - render the normal page
-- let Flux extract the matching pieces on the client
-
-There's no need to build a custom payload describing which fragments changed.
+- have a single and predictable [[distinct logic authority]]
+- let Flux manipulate the matching pieces on the client
 
 ## Mixing forms and passive targets
 
@@ -41,6 +40,7 @@ A Flux target does not have to be the form that triggered the request. Any eleme
 - `<main>`
 - a single card in a dashboard
 - the site's navigation menu
+- all of the above
 
 As long as the new document contains the corresponding element in the same position, or an element with matching `id`, Flux can refresh it.
 
