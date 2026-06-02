@@ -75,6 +75,33 @@ Attach change-driven background submission to the containing form. This directiv
 </form>
 ```
 
+### `data-flux="drag-order"`
+
+Enhance a server-rendered ordering form into a drag-and-drop control. This directive must be placed on a `<form>` inside the item being sorted.
+
+Flux expects the form to contain:
+
+- an `input` named `order`
+- a `button` named `do`
+
+```html
+<ul data-flux="update">
+	<li data-id="1">
+		<form method="post" data-flux="drag-order">
+			<input type="hidden" name="id" value="1" />
+			<label>
+				<span>Move to order</span>
+				<input type="number" name="order" />
+				<button name="do" value="move">Move</button>
+			</label>
+		</form>
+		<span>one</span>
+	</li>
+</ul>
+```
+
+Flux hides the `order` input, the `do` button, and any containing labels, then adds a `.drag-handle` element. When the item is dropped, Flux writes the one-based position into `order` and submits the form in the background.
+
 ## Rate and timing attributes
 
 ### `data-flux-rate`

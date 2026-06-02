@@ -9,6 +9,7 @@ The examples directory is the practical companion to this guide. Each page exist
 - [example/04a-page1.php](https://github.com/PhpGt/Flux/blob/master/example/04a-page1.php): first linked page for the navigation demo
 - [example/04b-page2.php](https://github.com/PhpGt/Flux/blob/master/example/04b-page2.php): second linked page for the navigation demo
 - [example/05-live-clock.php](https://github.com/PhpGt/Flux/blob/master/example/05-live-clock.php): live polling with `data-flux-rate`
+- [example/06-drag-order.php](https://github.com/PhpGt/Flux/blob/master/example/06-drag-order.php): server-rendered list ordering enhanced with `data-flux="drag-order"`
 
 ## Browser tests
 
@@ -19,6 +20,7 @@ The Behat features mirror those examples closely:
 - [test/behat/03-multiple-forms.feature](https://github.com/PhpGt/Flux/blob/master/test/behat/03-multiple-forms.feature)
 - [test/behat/04-links.feature](https://github.com/PhpGt/Flux/blob/master/test/behat/04-links.feature)
 - [test/behat/05-live-clock.feature](https://github.com/PhpGt/Flux/blob/master/test/behat/05-live-clock.feature)
+- [test/behat/06-drag-order.feature](https://github.com/PhpGt/Flux/blob/master/test/behat/06-drag-order.feature)
 
 These tests are especially useful when we want to confirm the intended behaviour of a directive before changing the library.
 
