@@ -1,4 +1,4 @@
-Flux can turn an ordinary server-rendered ordering form into a drag-and-drop list.
+An HTML list of items could have an HTML form containing an `order` input to reorder the list. Flux can automatically convert this server-rendered form into a drag-and-drop list that works on touch or pointer devices.
 
 The server remains responsible for storing and rendering the order. Flux only provides the browser interaction: it hides the manual order controls, adds a drag handle, moves the item in the DOM while dragging, and submits the existing form in the background when the item is dropped.
 
@@ -8,7 +8,7 @@ Each sortable item should contain a form with:
 
 - `data-flux="drag-order"`
 - an input named `order`
-- a submit button named `do`
+- a submit button
 
 The `order` input uses a one-based position. If the user drags an item to the first position, Flux submits `order=1`; if they drag it to the fourth position, Flux submits `order=4`.
 
