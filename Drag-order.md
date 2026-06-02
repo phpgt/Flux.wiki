@@ -77,4 +77,4 @@ Flux moves the dragged item immediately for responsiveness, then submits the for
 
 ---
 
-Next, see the full [[List of flux attributes]] or browse the working [[Examples]].
+To keep users from firing repeated requests too quickly, we can add throttling with [[rate limiting]].
