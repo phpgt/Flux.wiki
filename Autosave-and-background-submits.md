@@ -61,4 +61,4 @@ Flux treats each registered target according to the response type it is handling
 
 ---
 
-To keep users from firing repeated requests too quickly, we can add throttling with [[rate limiting]].
+Next up, add drag and drop ordering of lists with [[drag order]].
