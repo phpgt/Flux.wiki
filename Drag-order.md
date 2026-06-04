@@ -4,18 +4,19 @@ The server remains responsible for storing and rendering the order. Flux only pr
 
 ## Server-side contract
 
-Each sortable item should contain a form with:
+Each sortable item should contain:
 
-- `data-flux="drag-order"`
+- `data-flux="drag-order"` on the sortable item
+- a form inside the sortable item
 - an input named `order`
 - a submit button
 
-The `order` input uses a one-based position. If the user drags an item to the first position, Flux submits `order=1`; if they drag it to the fourth position, Flux submits `order=4`.
+The `order` input uses a zero-based position. If the user drags an item to the first position, Flux submits `order=0`; if they drag it to the fourth position, Flux submits `order=3`.
 
 ```html
 <ul data-flux="update">
-	<li data-id="1">
-		<form method="post" data-flux="drag-order">
+	<li data-flux="drag-order">
+		<form method="post">
 			<input type="hidden" name="id" value="1" />
 
 			<label>
@@ -30,7 +31,7 @@ The `order` input uses a one-based position. If the user drags an item to the fi
 </ul>
 ```
 
-Without JavaScript, the user can type a number into the `order` input and press the button. With Flux running, those controls are hidden and replaced with a `.drag-handle` element.
+Without JavaScript, the user can type a zero-based number into the `order` input and press the button. With Flux running, those controls are hidden and replaced with a `.drag-handle` element inside the form, while the sortable host element is what actually moves in the DOM.
 
 ## PHP example
 
@@ -47,8 +48,8 @@ if($doAction === "move" && isset($items[$id])) {
 	unset($order[$index]);
 	$order = array_values($order);
 
-	$newOrder = max(1, min(count($items), $newOrder ?: 1));
-	array_splice($order, $newOrder - 1, 0, [$id]);
+	$newOrder = max(0, min(count($items) - 1, $newOrder ?? 0));
+	array_splice($order, $newOrder, 0, [$id]);
 
 	$_SESSION["drag-order"] = $order;
 
