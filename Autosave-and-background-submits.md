@@ -31,6 +31,38 @@ Flux hides the autosave button with its injected stylesheet, then listens for ch
 
 This takes our plain HTML save button and converts it to an automatic autosave when JavaScript is running.
 
+## Combining autosave with drag ordering
+
+Autosave can be used inside a draggable card. This is useful for Kanban-style boards where a card can be edited in place and also dragged between columns.
+
+The important part is that this still uses ordinary Flux attributes:
+
+- `data-flux="drag-order"` on the draggable card
+- `data-flux` on the card form, so ordinary submits happen in the background
+- `data-flux="autosave"` on a hidden save button
+
+```html
+<li data-id="1" data-flux="drag-order">
+	<form method="post" data-flux>
+		<input type="hidden" name="id" value="1" />
+		<input type="hidden" name="parent" value="todo" />
+		<input type="hidden" name="order" />
+		<button name="do" value="move">Move</button>
+
+		<label>
+			<span>Card title</span>
+			<input name="title" value="Write the tests" />
+			<button name="do" value="save" data-flux="autosave">Save</button>
+		</label>
+	</form>
+</li>
+```
+
+Flux hides both the autosave button and the drag-order controls when JavaScript is running. Changing `title` submits `do=save`; dragging the card submits `do=move` with the new `order`.
+
+> [!IMPORTANT]
+> If the autosave button and move button both use `name="do"`, keep the `value="move"` button first in the form. The drag-order handler uses the first `button[name="do"]` as the move submitter.
+
 ## Attribute-only refreshes
 
 Sometimes the content of an element doesn't need changing, but the element's attributes do. For that, we can use `update-attributes`:

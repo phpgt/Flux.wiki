@@ -102,6 +102,43 @@ Flux expects the sortable host to contain a form with:
 
 Flux hides the `order` input, the `do` button, and any containing labels, then adds a `.drag-handle` element. When the item is dropped, Flux writes the zero-based position into `order` and submits the form in the background.
 
+### `data-flux-drag-parent`
+
+Mark a parent container as a valid destination for `data-flux="drag-order"` items. This is what allows Kanban-style movement between columns.
+
+```html
+<ul data-flux-drag-parent="todo">
+	<li data-flux="drag-order">
+		<form method="post">
+			<input type="hidden" name="parent" value="todo" />
+			<input type="hidden" name="order" />
+			<button name="do" value="move">Move</button>
+		</form>
+	</li>
+</ul>
+```
+
+If the dragged form contains an input named `parent`, Flux fills it with the destination container's `data-flux-drag-parent` value before submitting. The `order` input is still filled with the zero-based position within that destination parent.
+
+Children without `data-flux="drag-order"` are ignored for ordering. They can be used for fixed controls such as a permanent "new card" form at the end of a Kanban column.
+
+### `data-flux-drag-handle`
+
+Set the generated drag handle text. Flux writes this value into the handle's `data-flux-title` attribute, which is displayed by Flux's injected stylesheet.
+
+```html
+<ul data-flux-drag-handle="Move card">
+	<li data-flux="drag-order">
+		<form method="post">
+			<input name="order" />
+			<button name="do" value="move">Move</button>
+		</form>
+	</li>
+</ul>
+```
+
+The attribute can be placed on the draggable item or its parent container. If both are present, the draggable item's value is used. If neither is present, Flux uses `Drag`.
+
 ## Rate and timing attributes
 
 ### `data-flux-rate`

@@ -33,6 +33,64 @@ The `order` input uses a zero-based position. If the user drags an item to the f
 
 Without JavaScript, the user can type a zero-based number into the `order` input and press the button. With Flux running, those controls are hidden and replaced with a `.drag-handle` element inside the form, while the sortable host element is what actually moves in the DOM.
 
+## Custom handle text
+
+Flux sets the generated handle's `data-flux-title` to `Drag` by default. The injected stylesheet displays that value as the handle text.
+
+Use `data-flux-drag-handle` to provide different text:
+
+```html
+<ul data-flux-drag-handle="Move">
+	<li data-flux="drag-order">
+		<form method="post">
+			<input name="order" />
+			<button name="do" value="move">Move</button>
+		</form>
+	</li>
+</ul>
+```
+
+The attribute can be placed on the draggable item itself or on its parent container. The item value wins when both are present.
+
+## Ordering across parent containers
+
+For interfaces like Kanban boards, add `data-flux-drag-parent` to each drop container. The value should identify the parent column on the server.
+
+```html
+<div class="kanban-board" data-flux="update">
+	<ul data-flux-drag-parent="todo" data-flux-drag-handle="Move card">
+		<li data-id="1" data-flux="drag-order">
+			<form method="post">
+				<input type="hidden" name="id" value="1" />
+				<input type="hidden" name="parent" value="todo" />
+				<input type="hidden" name="order" />
+				<button name="do" value="move">Move</button>
+			</form>
+			<span>Write the tests</span>
+		</li>
+	</ul>
+
+	<ul data-flux-drag-parent="doing">
+		<li class="kanban-card-new">
+			<form method="post">
+				<input type="hidden" name="parent" value="doing" />
+				<input name="title" placeholder="New card" />
+				<button name="do" value="save">Save</button>
+			</form>
+		</li>
+	</ul>
+</div>
+```
+
+When a dragged item is dropped into another parent container, Flux writes:
+
+- `order`: the zero-based position within the new parent
+- `parent`: the destination container's `data-flux-drag-parent` value
+
+The `parent` input is optional. If it is not present, Flux behaves like a single-list reorder.
+
+Non-sortable children can live inside a drag parent. In the example above, `.kanban-card-new` is not draggable because it does not have `data-flux="drag-order"`. Flux keeps draggable cards before these non-sortable controls while dragging and still allows empty parents to receive dropped cards.
+
 ## PHP example
 
 The server should treat the submitted order as the source of truth:
@@ -59,6 +117,8 @@ if($doAction === "move" && isset($items[$id])) {
 ```
 
 The full working version is in [example/06-drag-order.php](https://github.com/PhpGt/Flux/blob/master/example/06-drag-order.php).
+
+For a cross-parent example with editable cards and a permanent "new card" row in each column, see [example/07-kanban.php](https://github.com/PhpGt/Flux/blob/master/example/07-kanban.php).
 
 ## Page updates
 
