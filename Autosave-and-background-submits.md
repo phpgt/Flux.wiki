@@ -63,6 +63,10 @@ Flux hides both the autosave button and the drag-order controls when JavaScript 
 > [!IMPORTANT]
 > If the autosave button and move button both use `name="do"`, keep the `value="move"` button first in the form. The drag-order handler uses the first `button[name="do"]` as the move submitter.
 
+The same pattern works for list containers themselves. A column can have an autosaved title form and a hidden `do=move-list` button, while the cards inside the column have their own drag-order forms.
+
+An extra unnamed column can be rendered as a normal autosave form without `data-flux="drag-order"`. It will stay at the end of the board and can become a real sortable column once the server receives a non-empty title.
+
 ## Attribute-only refreshes
 
 Sometimes the content of an element doesn't need changing, but the element's attributes do. For that, we can use `update-attributes`:

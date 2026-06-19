@@ -122,6 +122,8 @@ If the dragged form contains an input named `parent`, Flux fills it with the des
 
 Children without `data-flux="drag-order"` are ignored for ordering. They can be used for fixed controls such as a permanent "new card" form at the end of a Kanban column.
 
+Drag-order can be nested. For example, a board can use `data-flux-drag-parent="columns"` to sort list containers, and each list can use its own `data-flux-drag-parent` value to sort cards. Flux uses horizontal ordering when sortable siblings are laid out side by side, and vertical ordering for normal lists.
+
 ### `data-flux-drag-handle`
 
 Set the generated drag handle text. Flux writes this value into the handle's `data-flux-title` attribute, which is displayed by Flux's injected stylesheet.

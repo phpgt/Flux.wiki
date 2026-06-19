@@ -91,6 +91,44 @@ The `parent` input is optional. If it is not present, Flux behaves like a single
 
 Non-sortable children can live inside a drag parent. In the example above, `.kanban-card-new` is not draggable because it does not have `data-flux="drag-order"`. Flux keeps draggable cards before these non-sortable controls while dragging and still allows empty parents to receive dropped cards.
 
+## Sorting parent containers too
+
+The same directive can be used one level higher. A Kanban board can sort the column containers, while each column sorts its own cards:
+
+```html
+<div class="kanban-board" data-flux="update" data-flux-drag-parent="columns">
+	<section data-id="todo" data-flux="drag-order">
+		<form method="post" data-flux>
+			<input type="hidden" name="column" value="todo" />
+			<input type="hidden" name="order" />
+			<button name="do" value="move-list">Move list</button>
+
+			<label>
+				<input name="title" value="To do" />
+				<button name="do" value="save-list" data-flux="autosave">Save</button>
+			</label>
+		</form>
+
+		<ul data-flux-drag-parent="todo">
+			<!-- draggable cards -->
+		</ul>
+	</section>
+
+	<section>
+		<form method="post" data-flux>
+			<label>
+				<input name="title" placeholder="New list" />
+				<button name="do" value="save-list" data-flux="autosave">Save</button>
+			</label>
+		</form>
+	</section>
+</div>
+```
+
+The unnamed list at the end is not draggable because it does not have `data-flux="drag-order"`. The server can render this extra form every time and only create a real column when a non-empty title is autosaved.
+
+Flux compares horizontal pointer movement when sortable siblings are laid out side by side, so the same `order` field works for horizontal columns and vertical cards.
+
 ## PHP example
 
 The server should treat the submitted order as the source of truth:
