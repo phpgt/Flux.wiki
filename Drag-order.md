@@ -170,6 +170,10 @@ Add an update target around the list:
 
 Flux moves the dragged item immediately for responsiveness, then submits the form. The returned HTML document refreshes the list from the server-rendered order.
 
+## Floating preview
+
+While dragging, Flux keeps the real item in the list as an invisible placeholder and moves a floating clone under the pointer. The clone copies computed styles from the original item and its children, including `::before` and `::after` pseudo-elements where the browser exposes them, so icon-only handles and generated labels keep their appearance while dragging.
+
 ## Touch support
 
 `drag-order` works with mouse, pen, and touch input. Touch dragging uses Pointer Events and tracks movement on the document while a drag is active, so the drag keeps working even when the finger moves away from the handle.
