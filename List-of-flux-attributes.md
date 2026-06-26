@@ -75,6 +75,33 @@ Attach change-driven background submission to the containing form. This directiv
 </form>
 ```
 
+### `data-flux="autocomplete"`
+
+Enhance a normal search form so it fetches its `action` page in the background while the user types. This directive belongs on a `<form>`.
+
+```html
+<form action="/search/" method="get" data-flux="autocomplete">
+	<input name="query" type="search" />
+	<button>Search</button>
+</form>
+```
+
+Flux hides submit controls in the enhanced version, waits for at least three characters by default, then submits the form data in the background without pushing a new history entry. A real form submit still works normally.
+
+### `data-flux="autocomplete-results"`
+
+Mark the element on the results page that should be inserted after an autocomplete form.
+
+```html
+<section data-flux="autocomplete-results">
+	<ul>
+		<li><a href="/docs/forms/">Forms</a></li>
+	</ul>
+</section>
+```
+
+The response should still be a complete HTML document. Flux extracts the marked element from that document and mounts it beside the form.
+
 ### `data-flux="drag-order"`
 
 Enhance a server-rendered ordering form into a drag-and-drop control. This directive can be placed either on the sortable item or on the `<form>` inside it.
@@ -156,6 +183,18 @@ Control how often a Flux interaction can happen. On buttons and links it throttl
 The values are in seconds.
 
 On live elements, omitting `data-flux-rate` leaves Flux using a one-second interval.
+
+### `data-flux-min-length`
+
+Set the minimum number of characters required before an autocomplete form fetches results.
+
+```html
+<form action="/search/" method="get" data-flux="autocomplete" data-flux-min-length="2">
+	<input name="query" type="search" />
+</form>
+```
+
+If omitted, autocomplete forms use a minimum length of `3`.
 
 ## Matching rule
 

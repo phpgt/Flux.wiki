@@ -11,6 +11,8 @@ The examples directory is the practical companion to this guide. Each page exist
 - [example/05-live-clock.php](https://github.com/PhpGt/Flux/blob/master/example/05-live-clock.php): live polling with `data-flux-rate`
 - [example/06-drag-order.php](https://github.com/PhpGt/Flux/blob/master/example/06-drag-order.php): server-rendered list ordering enhanced with `data-flux="drag-order"`
 - [example/07-kanban.php](https://github.com/PhpGt/Flux/blob/master/example/07-kanban.php): Kanban-style drag ordering across parents, editable autosaved cards, and a non-draggable new-card row
+- [example/08-search.php](https://github.com/PhpGt/Flux/blob/master/example/08-search.php): autocomplete search against a separate results page
+- [example/08a-search-results.php](https://github.com/PhpGt/Flux/blob/master/example/08a-search-results.php): the full HTML results page used by the autocomplete example
 
 ## Browser tests
 
@@ -23,6 +25,7 @@ The Behat features mirror those examples closely:
 - [test/behat/05-live-clock.feature](https://github.com/PhpGt/Flux/blob/master/test/behat/05-live-clock.feature)
 - [test/behat/06-drag-order.feature](https://github.com/PhpGt/Flux/blob/master/test/behat/06-drag-order.feature)
 - [test/behat/07-kanban.feature](https://github.com/PhpGt/Flux/blob/master/test/behat/07-kanban.feature)
+- [test/behat/08-search.feature](https://github.com/PhpGt/Flux/blob/master/test/behat/08-search.feature)
 
 These tests are especially useful when we want to confirm the intended behaviour of a directive before changing the library.
 

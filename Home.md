@@ -15,7 +15,7 @@ In this guide, we will start with a simple form, then steadily add more of Flux'
 - Scoped page updates using `data-flux` directives.
 - Link navigation without a full-page refresh.
 - Live polling regions that keep themselves up to date.
-- Autosave, attribute refreshes, and request rate limiting.
+- Autosave, autocomplete search, attribute refreshes, and request rate limiting.
 - Drag-and-drop ordering backed by ordinary server-side form handling.
 - Reattaching our own JavaScript event handlers after Flux swaps DOM elements.
 

@@ -97,4 +97,4 @@ Flux treats each registered target according to the response type it is handling
 
 ---
 
-Next up, add drag and drop ordering of lists with [[drag order]].
+Next up, use a normal results page to build [[autocomplete search]].
