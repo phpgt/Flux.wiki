@@ -104,6 +104,25 @@ Flux hides the `order` input, the `do` button, and any containing labels, then a
 
 ## Rate and timing attributes
 
+### `data-flux-scroll`
+
+Control how Flux restores scroll positions during link navigation and browser history navigation.
+
+This attribute can be placed on the scrolling element that contains a Flux link:
+
+```html
+<section data-flux-scroll="smooth">
+	<a href="/reports" data-flux>Reports</a>
+</section>
+```
+
+Supported values are:
+
+- `auto` - restore scroll positions immediately
+- `smooth` - restore scroll positions with smooth browser scrolling
+
+Flux uses the nearest `data-flux-scroll` ancestor of the clicked link. On ordinary elements, Flux stores and restores that element's own `scrollTop` and `scrollLeft`. On `<body>` or `<html>`, Flux stores and restores the window scroll position, which gives page-wide behaviour.
+
 ### `data-flux-rate`
 
 Control how often a Flux interaction can happen. On buttons and links it throttles requests, and on live elements it sets the polling interval.

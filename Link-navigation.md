@@ -49,7 +49,29 @@ This lets us preserve some state across navigation while still allowing local in
 
 ## Scrolling and browser history
 
-Flux scrolls to the top during link navigation and pushes a history state for the fetched URL. If the browser `popstate` event fires, Flux reloads the document so the back button does not leave us with stale partial state.
+Flux scrolls to the top after link navigation and pushes a history state for the fetched URL. If the browser `popstate` event fires, Flux reloads the document so the back and forward buttons do not leave us with stale partial state.
+
+Flux also stores the scroll position for each Flux link entry:
+
+- when we follow a Flux link, the new page is stored at the top
+- when we press Back, Flux restores the previous page's scroll position
+- when we press Forward again, Flux restores the link destination to the top
+
+This keeps Flux link navigation close to the behaviour we expect from ordinary browser navigation, while still allowing part of the page to stay outside the update target.
+
+By default, Flux restores scroll positions immediately. To make link scrolling and history restoration smooth, add `data-flux-scroll="smooth"` to the element whose scroll position should be managed:
+
+```html
+<main data-flux="update-link" data-flux-scroll="smooth">
+	<nav>
+		<a href="/reports" data-flux>Reports</a>
+	</nav>
+</main>
+```
+
+Flux uses the nearest `data-flux-scroll` ancestor of the clicked link. If that element is a normal page wrapper, Flux scrolls that element. If the attribute is on `<body>` or `<html>`, Flux scrolls the window instead, which is useful for page-wide behaviour.
+
+`data-flux-scroll="auto"` keeps the immediate behaviour. This means we can make one scrolling panel smooth without changing the rest of the page.
 
 > [!INFO]
 > Forms whose `<form>` element has an `action` attribute are also treated as navigation-style responses, so they use the link document handler and update history as well.
