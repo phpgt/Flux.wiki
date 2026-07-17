@@ -22,6 +22,8 @@ Flux is not limited to one target at a time. If multiple elements on the current
 
 When either form submits, Flux parses the new HTML document once and refreshes every registered target that applies to that kind of response.
 
+Because the forms use bare `data-flux`, each form is also an update target by default. In a small counter, that is often exactly what we want. If we only want a few child elements to change, we can make the form submit with a `data-flux="submit"` button instead, and mark only those child elements with `data-flux="update"` or `data-flux="update-inner"`.
+
 ## Respect hypermedia
 
 By building our app with traditional server-rendered techniques, we can keep our server code simple, predictable, traceable, and testable.
@@ -52,6 +54,8 @@ In practice, we often choose one of these two patterns:
 - mark specific child elements with `update` when only a few values need refreshing
 
 Example 03 uses the second style so the two forms remain stable while the outputs change.
+
+If both a parent and a child are registered as update targets, Flux favours the containing outer update and skips the nested child update. That avoids wasting work on an element that has already been replaced as part of its parent.
 
 ---
 

@@ -13,6 +13,9 @@ The `update` directive replaces the target element itself using the matching ele
 
 This is a good default when the element's own attributes may change between responses.
 
+> [!NOTE]
+> A form marked with bare `data-flux` is automatically registered as an outer update target too. Use `data-flux="update"` when the element is not already a Flux form, or when we want to be explicit about the update behaviour.
+
 ## Replace only the contents with `data-flux="update-inner"`
 
 If we want to keep the wrapper element in place and only swap its children, we can use `update-inner` instead:
@@ -59,7 +62,13 @@ When Flux swaps content, it also does some repair work for us:
 
 That last point matters if we add our own JavaScript behaviour to elements inside a Flux target, because when the new response replaces the element, any event listeners that had already been added to the element will no longer be attached to the new element.
 
-It's important to import Flux before any other JavaScript executs on the page, so Flux can intercept the `Element.addEventListener` function.
+It's important to import Flux before any other JavaScript executes on the page, so Flux can intercept the `Element.addEventListener` function.
+
+## Nested update targets
+
+If an outer update target contains another update target, Flux only needs to replace the outer target. The child would already be replaced as part of the parent's new HTML, so Flux skips that nested update.
+
+This means it is safe for a form to update itself while also containing more specific Flux elements. When the containing form is replaced, Flux avoids doing extra work on children that have already disappeared with the old form.
 
 ---
 

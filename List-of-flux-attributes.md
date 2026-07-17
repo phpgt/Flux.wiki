@@ -4,13 +4,15 @@ This page is the reference sheet for every public Flux directive and attribute. 
 
 ### `data-flux` on a `<form>`
 
-Shorthand for an automatic Flux container. Flux listens for the form's `submit` event and submits it in the background.
+Shorthand for an automatic Flux container. Flux listens for the form's `submit` event, submits it in the background, and registers the form as an outer update target.
 
 ```html
 <form method="post" data-flux>
 	<button name="do" value="save">Save</button>
 </form>
 ```
+
+When the response contains the matching form, Flux replaces the current form with the one from the response.
 
 ### `data-flux` on an `<a>`
 
@@ -48,9 +50,13 @@ Apply an inner replacement only for Flux link navigation.
 
 Poll the current page URL and replace the whole element on each refresh.
 
+Live targets can also be refreshed early from another Flux response, such as a form submission, when that response already contains the matching live element.
+
 ### `data-flux="live-inner"`
 
 Poll the current page URL and replace only the contents of the element.
+
+Like `live`, this can also update early from another Flux response.
 
 ### `data-flux="update-attributes"`
 
@@ -136,6 +142,8 @@ Control how often a Flux interaction can happen. On buttons and links it throttl
 The values are in seconds.
 
 On live elements, omitting `data-flux-rate` leaves Flux using a one-second interval.
+
+If a live target is refreshed early by another Flux response, Flux treats that as a fresh live update and schedules the next poll from that point.
 
 ## Matching rule
 

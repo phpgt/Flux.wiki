@@ -33,7 +33,9 @@ To make the form submit in the background, we have two options.
 </form>
 ```
 
-On a `<form>`, bare `data-flux` tells Flux to listen for submit events on that form.
+On a `<form>`, bare `data-flux` tells Flux to listen for submit events on that form. The form is also registered as an update target, so when the server returns the next full HTML document, Flux replaces the current form with the matching form from the response.
+
+This keeps the common case small: if the whole form should refresh after it submits, no extra update directive is needed.
 
 ### Option 2: mark individual buttons to submit, and mark just the elements to update
 
@@ -51,7 +53,7 @@ On a `<form>`, bare `data-flux` tells Flux to listen for submit events on that f
 > `data-flux` is a shorthand attribute on some types of element.
 > On forms, `data-flux` converts the form into a Flux container.
 > On buttons, `data-flux` is short for `data-flux="submit"` - handling the single button click instead of the whole form submission.
-> On links, `data-flux` is short for `data-flux="link" - but we haven't got to links yet.
+> On links, `data-flux` is short for `data-flux="link"` - but we haven't got to links yet.
 > For more information, see the [[list of flux attributes]].
 
 ## What the response should look like
@@ -66,7 +68,7 @@ When the button is pressed:
 2. Flux gathers `FormData`, including the clicked button name and value.
 3. Flux sends the request using `fetch`, in the background (also known as "ajax").
 4. Flux parses the returned HTML document.
-5. Flux updates whichever targets we registered on the current page with attributes like `data-flux="update"`
+5. Flux updates whichever targets we registered on the current page. A form marked with bare `data-flux` is one of those targets by default.
 
 That is why the `<textarea>` in the example keeps its content: only the Flux target updates, not the whole page.
 

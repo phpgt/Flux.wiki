@@ -40,6 +40,26 @@ That keeps the behaviour simple:
 - one background fetch per due poll
 - multiple live targets refreshed from the same returned document
 
+## Live targets can update early
+
+Live regions are not limited to their polling interval. If another Flux interaction already downloads a fresh HTML document, such as a form submission or link navigation, Flux also applies matching live updates from that document.
+
+For example, a chat history might poll every ten seconds:
+
+```html
+<ul data-flux="live" data-flux-rate="10">
+	<li>Latest message</li>
+</ul>
+```
+
+If a Flux form on the same page submits a new message and the response contains an updated chat history, Flux uses that response immediately. It would be wasteful to ignore HTML we have already downloaded just because the next scheduled live poll is not due yet.
+
+After using a form or link response this way, Flux also treats the live targets as refreshed, so the next poll is scheduled from that point.
+
+## Not modified responses
+
+Servers may respond to a live poll with `304 Not Modified` when nothing has changed. Flux treats this as a quiet no-op: it does not log an error, it does not try to parse a response body, and it waits until the next scheduled poll.
+
 ## Live targets survive page updates
 
 If a larger Flux update replaces a container that contains a live region, Flux reinitialises the new live element and keeps polling.
