@@ -18,6 +18,7 @@ In this guide, we will start with a simple form, then steadily add more of Flux'
 - Autosave, attribute refreshes, and request rate limiting.
 - Drag-and-drop ordering backed by ordinary server-side form handling.
 - CSS properties for measurements, controls, interaction history, and media colours.
+- Local clocks, translated calendar labels, and date progress through [[Time and date]].
 - Connecting those properties to other regions of the page.
 - Reattaching our own JavaScript event handlers after Flux swaps DOM elements.
 

@@ -267,6 +267,19 @@ It supplies `--flux-truncated-x`, `--flux-truncated-y`, and `--flux-truncated`, 
 
 Flux remeasures after box resizing, content changes, font loading, and Flux updates. This covers ellipsis, line clamping, and scrollable clipped content; it is a geometric overflow test rather than an inspection of the painted ellipsis. Browser integer rounding can hide subpixel overflow.
 
+## Time and date
+
+`flux-time` exposes local seconds, minutes, and twelve-hour dial positions, with scalars for positioning analogue clock hands. `flux-date` exposes calendar numbers, localised day/month names, and progress through the year, month, week, and day.
+
+```html
+<section data-flux="flux-time flux-date">
+	<span class="hour-hand"></span>
+	<p class="today"></p>
+</section>
+```
+
+Both sources share a second-aligned timer and pause when neither their source nor connected destinations are visible. See [[Time and date]] for every property, calendar rules, and a complete clock example. Day progress uses the name `--flux-day-scalar`.
+
 ## Connecting another region
 
 A connection enables its named sources locally and copies their properties to **every element matching its selector list** in the document:
@@ -294,6 +307,8 @@ Expensive geometry and palette work pauses when neither the source nor a connect
 Bindings are initialised on connected DOM nodes. Once CSS sources are active, a shared MutationObserver discovers added elements, removes obsolete bindings, and retargets connections. Flux's render hooks preserve matching state before replacement and refresh properties after rendering. An attribute-only update can replace inline styles; Flux restores its active properties on the next frame.
 
 ## Try the examples
+
+- [Time and date](https://github.com/PhpGt/Flux/blob/master/example/12-css-time.php): an analogue clock, localised labels, and calendar progress.
 
 - [Geometry and visibility](https://github.com/PhpGt/Flux/blob/master/example/09-css-geometry.php): pointer coordinates, connections, dimensions, truncation, and visibility history.
 - [Control properties](https://github.com/PhpGt/Flux/blob/master/example/10-css-controls.php): range, select, colour, field history, form validity, reset, and background submission.

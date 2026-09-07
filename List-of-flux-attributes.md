@@ -24,6 +24,10 @@ The explicit form of an empty `data-flux` attribute, useful in combinations such
 | `flux-form` | Valid/invalid field counts and validity ratio |
 | `flux-palette` | Image/video colours and temperature |
 | `flux-truncated` | Content clipping on either axis |
+| `flux-time` | Local seconds, minutes, twelve-hour time, and clock-hand scalars |
+| `flux-date` | Calendar values, localised names, and year/month/week/day progress |
+
+See [[Time and date]] for the clock and calendar reference, including the `--flux-day-scalar` name.
 
 These directives expose properties on their declaring element. They can be combined with existing request and update directives. `(flux-pointer,flux-size@footer > .preview, #summary)` also copies the named sources' properties to all matching destinations. See [[CSS properties]] for each property's exact name, defaults, and lifecycle.
 

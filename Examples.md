@@ -15,7 +15,9 @@ The examples directory is the practical companion to this guide. Each page exist
 - [example/10-css-controls.php](https://github.com/PhpGt/Flux/blob/master/example/10-css-controls.php): range, select, colour, field history, form validity, reset, and background submission
 - [example/11-css-palette.php](https://github.com/PhpGt/Flux/blob/master/example/11-css-palette.php): image/video palettes using local media fixtures
 
-See [[CSS properties]] for the values used by these examples.
+- [example/12-css-time.php](https://github.com/PhpGt/Flux/blob/master/example/12-css-time.php): a local analogue clock, date labels, calendar progress, and connections
+
+See [[CSS properties]] and [[Time and date]] for the values used by these examples.
 
 ## Browser tests
 

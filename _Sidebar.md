@@ -8,6 +8,7 @@
 + [[Autosave and background submits]]
 + [[Drag order]]
 + [[CSS properties]]
++ [[Time and date]]
 + [[Rate limiting]]
 + [[JavaScript hooks and debugging]]
 + [[List of flux attributes]]
