@@ -116,6 +116,24 @@ Put `autocomplete` on a GET form to preview server results while typing. Mark th
 
 `data-flux-min-length` on the form controls the minimum value length before requesting results (default 3). Use 0 to allow empty searches. See the [search example](https://github.com/PhpGt/Flux/blob/master/examples/components/search.php).
 
+### `data-flux="modal"`
+
+Put `modal` on a server-rendered `<dialog>` to open it as a native modal after Flux inserts it into the page. It also works on the initial page load. An `open` attribute makes the content visible as a non-modal fallback when JavaScript is unavailable.
+
+```html
+<div id="selection" data-flux="update-link-inner">
+    <dialog open data-flux="modal" aria-labelledby="selection-title">
+        <h2 id="selection-title">Selected city</h2>
+        <p>London, United Kingdom</p>
+        <form method="dialog"><button autofocus>Close</button></form>
+    </dialog>
+</div>
+```
+
+Keep the update region in both the original page and the response. The server decides whether to include the dialog. A `data-flux="link"` result requests that response. The browser manages modal focus, the backdrop and Escape; a `method="dialog"` form closes it without a server request. Reinitialising a dismissed dialog does not reopen it, but a newly rendered replacement does open.
+
+See the [city dialog example](https://github.com/PhpGt/Flux/blob/master/examples/components/city-dialog.php). Dialog styling belongs to the application; this website uses Flair's dialog object.
+
 ### `data-flux="drag-order"`
 
 Enhance a server-rendered ordering form into a drag-and-drop control. This directive can be placed either on the sortable item or on the `<form>` inside it.
@@ -165,8 +183,17 @@ Supported values are:
 
 - `auto` - restore scroll positions immediately
 - `smooth` - restore scroll positions with smooth browser scrolling
+- `preserve` - keep the current scroll position when following a Flux link
 
 Flux uses the nearest `data-flux-scroll` ancestor of the clicked link. On ordinary elements, Flux stores and restores that element's own `scrollTop` and `scrollLeft`. On `<body>` or `<html>`, Flux stores and restores the window scroll position, which gives page-wide behaviour.
+
+Use `data-flux-scroll="preserve"` on a link, or a wrapper around links, for updates such as opening a server-rendered modal:
+
+```html
+<a href="?city=2643743" data-flux="link" data-flux-scroll="preserve">London</a>
+```
+
+The preserve marker does not define a new scrolling container. Flux uses the nearest ancestor with `auto` or `smooth`, or the window when there is none. It keeps the current coordinates in the new history entry and restores those coordinates after rendering, including any movement caused by focusing inserted content. Other links retain their existing behaviour.
 
 ### `data-flux-rate`
 

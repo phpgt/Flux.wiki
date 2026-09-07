@@ -6,7 +6,7 @@ The homepage starts with a pointer-facing clock, a session-backed to-do list, a 
 
 - `?page=forms`: to-do and shopping lists, moves between columns, independent counters, autosave and search.
 - `?page=navigation`: link navigation, outer/inner/attribute updates, request rates and scroll restoration.
-- `?page=search`: normal GET search results, also used for autocomplete previews.
+- `?page=search`: 600 cities with autocomplete previews, normal GET search results and server-rendered selection dialogs.
 - `?page=time`: local time, localised calendar values, progress indicators, connections and server polling.
 - `?page=geometry`: local and viewport pointer scalars and pixels, connected previews, dimensions, clipping and visibility.
 - `?page=controls`: the gauge and stepped range, select and colour values, field history, character budgets, validation and resets.
