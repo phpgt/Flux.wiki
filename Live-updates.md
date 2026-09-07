@@ -1,6 +1,6 @@
 Live regions let us keep server-rendered HTML fresh by polling the current page URL in the background.
 
-[`example/05-live-clock.php`](https://github.com/PhpGt/Flux/blob/master/example/05-live-clock.php) shows the pattern with a clock that is rendered on the server and refreshed every second.
+[`examples/components/polling.php`](https://github.com/PhpGt/Flux/blob/master/examples/components/polling.php) shows the pattern with a clock that is rendered on the server and refreshed every five seconds.
 
 ## The simplest live region
 

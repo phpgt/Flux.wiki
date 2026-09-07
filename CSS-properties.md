@@ -332,10 +332,10 @@ Bindings are initialised on connected DOM nodes. Once CSS sources are active, a 
 
 ## Try the examples
 
-- [Time and date](https://github.com/PhpGt/Flux/blob/master/example/12-css-time.php): an analogue clock, localised labels, and calendar progress.
+- [Time and date](https://github.com/PhpGt/Flux/blob/master/examples/pages/time.php): an analogue clock, localised labels, and calendar progress.
 
-- [Geometry and visibility](https://github.com/PhpGt/Flux/blob/master/example/09-css-geometry.php): pointer coordinates, connections, dimensions, truncation, and visibility history.
-- [Control properties](https://github.com/PhpGt/Flux/blob/master/example/10-css-controls.php): range, select, colour, field history, form validity, reset, and background submission.
-- [Media palettes](https://github.com/PhpGt/Flux/blob/master/example/11-css-palette.php): local image and video fixtures, all palette colours, and temperature.
+- [Geometry and visibility](https://github.com/PhpGt/Flux/blob/master/examples/pages/geometry.php): pointer coordinates, connections, dimensions, truncation, and visibility history.
+- [Control properties](https://github.com/PhpGt/Flux/blob/master/examples/pages/controls.php): range, select, colour, field history, form validity, reset, and background submission.
+- [Media palettes](https://github.com/PhpGt/Flux/blob/master/examples/pages/media.php): local image and video fixtures, all palette colours, and temperature.
 
 For the rest of the public attributes, see [[List of flux attributes]].

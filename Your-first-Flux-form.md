@@ -1,6 +1,6 @@
 We will begin with the smallest useful Flux interaction: a form that submits in the background and updates itself with the server-rendered result.
 
-The repository's first example is a session-backed counter at [`example/01-counter.php`](https://github.com/PhpGt/Flux/blob/master/example/01-counter.php). The page contains a `<textarea>` outside the form so we can see the difference immediately: a normal page reload would cause the whole page to refresh, losing the state of the textarea - but Flux keeps the page state unchanged.
+The repository's first example is a session-backed counter at [`examples/components/counters.php`](https://github.com/PhpGt/Flux/blob/master/examples/components/counters.php). The page contains a `<textarea>` outside the form so we can see the difference immediately: a normal page reload would cause the whole page to refresh, losing the state of the textarea - but Flux keeps the page state unchanged.
 
 ## Start with plain HTML
 

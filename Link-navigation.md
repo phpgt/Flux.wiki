@@ -1,6 +1,6 @@
 Flux can intercept ordinary links and fetch the destination document in the background. This keeps navigation fluid while we still serve complete HTML pages from the server.
 
-[`example/04-links.php`](https://github.com/PhpGt/Flux/blob/master/example/04-links.php), [`example/04a-page1.php`](https://github.com/PhpGt/Flux/blob/master/example/04a-page1.php), and [`example/04b-page2.php`](https://github.com/PhpGt/Flux/blob/master/example/04b-page2.php) form a small three-page walkthrough of this behaviour.
+The [navigation example](https://github.com/PhpGt/Flux/blob/master/examples/components/navigation.php) switches between two chapters using full HTML responses, while retaining a scratchpad outside the update targets.
 
 ## Turn an anchor into a Flux link
 

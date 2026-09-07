@@ -58,7 +58,7 @@ The scalars let the minute and hour hands include the smaller units without repe
 }
 ```
 
-The properties update in one-second steps, rather than providing a continuously sweeping hand. Avoid a simple rotation transition: when a scalar wraps back to zero, that transition could sweep the hand backwards. The basic CSS above uses direct rotation updates. The working example adds a subtle 180ms overshoot using matrix interpolation, which takes the short route across twelve, and disables that transition when reduced motion is preferred.
+The properties update in one-second steps, rather than providing a continuously sweeping hand. Avoid a simple rotation transition: when a scalar wraps back to zero, that transition could sweep the hand backwards. The basic CSS above uses direct rotation updates. The working example transitions two registered numeric CSS properties: the sine and cosine of the hand angle. CSS uses `atan2()` to calculate the displayed rotation from those values. The rotation itself has no transition, so crossing six or twelve cannot interpolate through a full turn. A 180ms easing adds a subtle overshoot; reduced-motion preferences disable the transitions.
 
 ## Date properties
 
@@ -145,4 +145,4 @@ A source pauses when neither it nor any connected destination is visible. Hidden
 
 ## Working example
 
-[Example 12: CSS time and date](https://github.com/PhpGt/Flux/blob/master/example/12-css-time.php) includes an analogue clock, a digital readout, localised date labels, and four progress indicators in a connected region. The clock uses only HTML attributes and CSS after loading Flux.
+[Time and date examples](https://github.com/PhpGt/Flux/blob/master/examples/pages/time.php) includes an analogue clock, a digital readout, localised date labels, and four progress indicators in a connected region. The clock uses only HTML attributes and CSS after loading Flux.

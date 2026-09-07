@@ -30,7 +30,7 @@ If we want to keep the wrapper element in place and only swap its children, we c
 </form>
 ```
 
-This is similar to how [`example/02-list.php`](https://github.com/PhpGt/Flux/blob/master/example/02-list.php) works. The form remains the target, but its contents refresh after each add or delete.
+This is similar to how [`examples/components/list.php`](https://github.com/PhpGt/Flux/blob/master/examples/components/list.php) works. The surrounding list remains the target, while its contents refresh after each add or delete.
 
 ## When to choose each one
 

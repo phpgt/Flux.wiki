@@ -110,6 +110,12 @@ Attach change-driven background submission to the containing form. This directiv
 </form>
 ```
 
+### `data-flux="autocomplete"` and `data-flux="autocomplete-results"`
+
+Put `autocomplete` on a GET form to preview server results while typing. Mark the result region in the response with `autocomplete-results`. Flux inserts that region after the form; pressing Enter still follows the form's normal action. Arrow keys move between the field and result links.
+
+`data-flux-min-length` on the form controls the minimum value length before requesting results (default 3). Use 0 to allow empty searches. See the [search example](https://github.com/PhpGt/Flux/blob/master/examples/components/search.php).
+
 ### `data-flux="drag-order"`
 
 Enhance a server-rendered ordering form into a drag-and-drop control. This directive can be placed either on the sortable item or on the `<form>` inside it.
@@ -136,6 +142,10 @@ Flux expects the sortable host to contain a form with:
 ```
 
 Flux hides the `order` input, the `do` button, and any containing labels, then adds a `.drag-handle` element. When the item is dropped, Flux writes the zero-based position into `order` and submits the form in the background.
+
+### Moving between lists
+
+Add an input named `parent` to the ordering form and `data-flux-drag-parent` to each destination container. Flux submits the destination's value along with the zero-based order. `data-flux-drag-handle` on the item or its container changes the handle text. See the [board example](https://github.com/PhpGt/Flux/blob/master/examples/components/board.php).
 
 ## Rate and timing attributes
 

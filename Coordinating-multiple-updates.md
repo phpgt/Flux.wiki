@@ -1,6 +1,6 @@
 Flux is not limited to one target at a time. If multiple elements on the current page are registered for updates, Flux will refresh all of them from the same returned document.
 
-[`example/03-multiple-forms.php`](https://github.com/PhpGt/Flux/blob/master/example/03-multiple-forms.php) is the clearest demonstration. The page has two independent counters and a third `<output>` showing their sum.
+[`examples/components/counters.php`](https://github.com/PhpGt/Flux/blob/master/examples/components/counters.php) is the clearest demonstration. The page has two independent counters and a third `<output>` showing their sum.
 
 ## Register several targets
 

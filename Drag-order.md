@@ -58,7 +58,7 @@ if($doAction === "move" && isset($items[$id])) {
 }
 ```
 
-The full working version is in [example/06-drag-order.php](https://github.com/PhpGt/Flux/blob/master/example/06-drag-order.php).
+The full working version is in [examples/components/shopping.php](https://github.com/PhpGt/Flux/blob/master/examples/components/shopping.php).
 
 ## Page updates
 

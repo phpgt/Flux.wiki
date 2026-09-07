@@ -100,7 +100,7 @@ If Flux cannot process a returned document properly, it logs an error and reload
 This repository includes two useful test layers:
 
 - `vitest` unit tests for the JavaScript classes in `src/`
-- `behat` browser tests for the runnable examples in `example/`
+- `behat` browser tests for the website in `examples/` and regression fixtures in `test/fixtures/example/`
 
 The browser suite is the best source of truth for end-to-end behaviour because it exercises the real DOM update flow.
 
