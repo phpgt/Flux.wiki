@@ -17,6 +17,8 @@ In this guide, we will start with a simple form, then steadily add more of Flux'
 - Live polling regions that keep themselves up to date.
 - Autosave, attribute refreshes, and request rate limiting.
 - Drag-and-drop ordering backed by ordinary server-side form handling.
+- CSS properties for measurements, controls, interaction history, and media colours.
+- Connecting those properties to other regions of the page.
 - Reattaching our own JavaScript event handlers after Flux swaps DOM elements.
 
 > [!NOTE]
@@ -31,6 +33,8 @@ Flux is a progressive enhancement library - it enhances normal client/server bro
 - A live region is still rendered by the server, without having to change any server-side code.
 
 That means our application should be written to work without JavaScript first, and then Flux will automatically enhance the user experience to make it more fluid.
+
+For the CSS sources and their examples, see [[CSS properties]].
 
 ## Quick preview
 

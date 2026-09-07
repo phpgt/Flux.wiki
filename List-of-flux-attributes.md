@@ -2,6 +2,31 @@ This page is the reference sheet for every public Flux directive and attribute. 
 
 ## `data-flux`
 
+Values are separated by whitespace. For example, `data-flux="update-inner flux-size"` combines a server update target with measured CSS dimensions. Connection expressions stay together inside parentheses, including spaces within their selectors. See [[CSS properties]] for the full syntax and property reference.
+
+### `data-flux="auto"`
+
+The explicit form of an empty `data-flux` attribute, useful in combinations such as `<form data-flux="auto flux-form">`. On a form it enables background submission and outer updates; on a link it enables background navigation; on a button it enables background submission of its form.
+
+### CSS property sources
+
+| Directive | Values exposed |
+| --- | --- |
+| `flux-pointer` | Local pointer X/Y, normalised to 0–1 |
+| `flux-pointer-global` | Viewport pointer X/Y, normalised to 0–1 |
+| `flux-size` | Border-box width and height in CSS pixels |
+| `flux-visible` | Current geometric viewport intersection, 0/1 |
+| `flux-first-visible` | First-intersection history, 0/1 |
+| `flux-range` | Range value normalised across min/max |
+| `flux-select` | Numeric selected option value |
+| `flux-color` | Selected colour |
+| `flux-field` | Length, validity, character budget, and interaction history |
+| `flux-form` | Valid/invalid field counts and validity ratio |
+| `flux-palette` | Image/video colours and temperature |
+| `flux-truncated` | Content clipping on either axis |
+
+These directives expose properties on their declaring element. They can be combined with existing request and update directives. `(flux-pointer,flux-size@footer > .preview, #summary)` also copies the named sources' properties to all matching destinations. See [[CSS properties]] for each property's exact name, defaults, and lifecycle.
+
 ### `data-flux` on a `<form>`
 
 Shorthand for an automatic Flux container. Flux listens for the form's `submit` event, submits it in the background, and registers the form as an outer update target.

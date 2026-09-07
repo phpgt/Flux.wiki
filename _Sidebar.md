@@ -7,6 +7,7 @@
 + [[Live updates]]
 + [[Autosave and background submits]]
 + [[Drag order]]
++ [[CSS properties]]
 + [[Rate limiting]]
 + [[JavaScript hooks and debugging]]
 + [[List of flux attributes]]

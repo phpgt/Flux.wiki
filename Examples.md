@@ -11,6 +11,12 @@ The examples directory is the practical companion to this guide. Each page exist
 - [example/05-live-clock.php](https://github.com/PhpGt/Flux/blob/master/example/05-live-clock.php): live polling with `data-flux-rate`
 - [example/06-drag-order.php](https://github.com/PhpGt/Flux/blob/master/example/06-drag-order.php): server-rendered list ordering enhanced with `data-flux="drag-order"`
 
+- [example/09-css-geometry.php](https://github.com/PhpGt/Flux/blob/master/example/09-css-geometry.php): local/global pointer positions, connections, size, visibility, and truncation
+- [example/10-css-controls.php](https://github.com/PhpGt/Flux/blob/master/example/10-css-controls.php): range, select, colour, field history, form validity, reset, and background submission
+- [example/11-css-palette.php](https://github.com/PhpGt/Flux/blob/master/example/11-css-palette.php): image/video palettes using local media fixtures
+
+See [[CSS properties]] for the values used by these examples.
+
 ## Browser tests
 
 The Behat features mirror those examples closely:
@@ -21,6 +27,8 @@ The Behat features mirror those examples closely:
 - [test/behat/04-links.feature](https://github.com/PhpGt/Flux/blob/master/test/behat/04-links.feature)
 - [test/behat/05-live-clock.feature](https://github.com/PhpGt/Flux/blob/master/test/behat/05-live-clock.feature)
 - [test/behat/06-drag-order.feature](https://github.com/PhpGt/Flux/blob/master/test/behat/06-drag-order.feature)
+
+The [CSS property scenarios](https://github.com/PhpGt/Flux/blob/master/test/behat/09-css-properties.feature) also exercise native validation, layout, visibility, media sampling, and connection cleanup.
 
 These tests are especially useful when we want to confirm the intended behaviour of a directive before changing the library.
 
