@@ -63,6 +63,30 @@ Numbers have no unit suffix. Pointer and range values are clamped to 0–1; dime
 }
 ```
 
+Both directives also supply unitless **CSS pixel** coordinates: `--flux-pointer-x-px` / `--flux-pointer-y-px` for the local bounding rectangle, and `--flux-pointer-global-x-px` / `--flux-pointer-global-y-px` for the viewport. These are clamped to the same edges as the normalised values. Connections copy the source element's coordinates, even when the destination is a different size.
+
+We can display pixel positions in `::after` using CSS counters:
+
+```html
+<div data-flux="flux-pointer flux-pointer-global">
+	<p class="local-position">Local position: </p>
+	<p class="viewport-position">Viewport position: </p>
+</div>
+```
+
+```css
+.local-position::after {
+	counter-reset: x calc(var(--flux-pointer-x-px, 0)) y calc(var(--flux-pointer-y-px, 0));
+	content: counter(x) "px, " counter(y) "px";
+}
+.viewport-position::after {
+	counter-reset: x calc(var(--flux-pointer-global-x-px, 0)) y calc(var(--flux-pointer-global-y-px, 0));
+	content: counter(x) "px, " counter(y) "px";
+}
+```
+
+The properties retain fractional pixels; `calc()` rounds them to whole numbers for the counters. For positioning, multiply a pixel value by `1px`, for example `left: calc(var(--flux-pointer-x-px, 0) * 1px)`.
+
 Pointer movements are coalesced before measurement. Scrolling and resizing also refresh the coordinates. These are positional values, not a hover state; use CSS `:hover` when we need to distinguish whether the pointer is over an element.
 
 ## Size

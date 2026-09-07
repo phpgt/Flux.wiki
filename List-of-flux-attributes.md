@@ -12,8 +12,8 @@ The explicit form of an empty `data-flux` attribute, useful in combinations such
 
 | Directive | Values exposed |
 | --- | --- |
-| `flux-pointer` | Local pointer X/Y, normalised to 0–1 |
-| `flux-pointer-global` | Viewport pointer X/Y, normalised to 0–1 |
+| `flux-pointer` | Local pointer X/Y, normalised to 0–1 and in CSS pixels |
+| `flux-pointer-global` | Viewport pointer X/Y, normalised to 0–1 and in CSS pixels |
 | `flux-size` | Border-box width and height in CSS pixels |
 | `flux-visible` | Current geometric viewport intersection, 0/1 |
 | `flux-first-visible` | First-intersection history, 0/1 |
