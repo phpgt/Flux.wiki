@@ -221,3 +221,9 @@ If a Flux element has an `id` attribute, the matching `id` of subsequent respons
 ---
 
 If you want the walkthrough version of the docs rather than the reference sheet, go back to [[your first Flux form]] or continue on to [[examples]].
+
+### `data-flux-history`
+
+Set `data-flux-history="false"` on a Flux form, link, or containing element to fetch and render responses without changing the address bar or browser history. Flux uses the nearest attribute, so `data-flux-history="true"` overrides a containing opt-out. History updates remain enabled by default. Link scrolling still follows `data-flux-scroll`.
+
+This applies to Flux requests; ordinary browser navigation is unaffected. Combine `data-flux="autocomplete"`, a `data-flux="submit"` button, and an `update-inner` results target to also submit an autocomplete form in the background when Enter is pressed.

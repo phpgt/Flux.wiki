@@ -51,6 +51,8 @@ This lets us preserve some state across navigation while still allowing local in
 
 Flux scrolls to the top after link navigation and pushes a history state for the fetched URL. If the browser `popstate` event fires, Flux reloads the document so the back and forward buttons do not leave us with stale partial state.
 
+Set `data-flux-history="false"` on a link or its wrapper to fetch and render without changing the URL or browser history. This also works for Flux forms. It is useful for temporary content such as dialogs, where refreshing should load the original page. Combine it with `data-flux-scroll="preserve"` to keep the current scroll position.
+
 Flux also stores the scroll position for each Flux link entry:
 
 - when we follow a Flux link, the new page is stored at the top
