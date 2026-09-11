@@ -326,7 +326,9 @@ When a connection disappears, Flux restores the destination's previous inline de
 
 One shared animation-frame scheduler measures before it writes. It coalesces repeated events and writes only changed declarations. There is no permanent animation loop when the page is idle. Resize and intersection observers are shared across bindings, and there is one pointer listener while pointer sources are present.
 
-Expensive geometry and palette work pauses when neither the source nor a connected destination is visible. The most recent values remain in CSS. Sources refresh when needed again. Control events and visibility observations stay attached, preserving edit history and detecting re-entry. Hidden tabs pause frame work and video sampling.
+Expensive geometry and palette work pauses when neither the source nor a connected destination is visible. The most recent values remain in CSS. Sources refresh when needed again. Control events and visibility observations stay attached, preserving edit history and detecting re-entry. Hidden tabs pause frame work and video sampling. Off-screen video playback events do not schedule palette frames. Releasing the last owner of a CSS declaration restores its original value immediately, including while the tab is hidden, so cleanup does not retain removed nodes until the next paint.
+
+CSS animations need their own visibility condition. The gauge example combines `flux-visible` with a CSS container query to stop its redline animation off-screen. Flux does not pause native media playback. See [[Performance]] for measurement details.
 
 Bindings are initialised on connected DOM nodes. Once CSS sources are active, a shared MutationObserver discovers added elements, removes obsolete bindings, and retargets connections. Flux's render hooks preserve matching state before replacement and refresh properties after rendering. An attribute-only update can replace inline styles; Flux restores its active properties on the next frame.
 

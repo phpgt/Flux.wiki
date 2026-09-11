@@ -82,11 +82,14 @@ These hooks are a good fit for small behaviours such as preserving scroll positi
 When we are working on Flux itself, or trying to understand a tricky page, we can enable debug mode:
 
 ```js
-import { FluxDebug } from "@phpgt/flux";
+globalThis.FluxConfig = {debug: true};
+await import("@phpgt/flux");
 import "@phpgt/flux";
 ```
 
-With debug mode enabled, Flux logs extra detail about event registration, target storage, and focus restoration.
+Set the configuration before loading Flux. Logging is disabled by default; importing the `FluxDebug` export alone does not enable it.
+
+With debug mode enabled, Flux logs extra detail about event registration, target storage, and focus restoration. The browser console may retain logged DOM objects, so disable debug logging and reload before measuring memory use.
 
 ## Failure behaviour
 

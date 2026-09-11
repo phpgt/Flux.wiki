@@ -11,5 +11,6 @@
 + [[Time and date]]
 + [[Rate limiting]]
 + [[JavaScript hooks and debugging]]
++ [[Performance]]
 + [[List of flux attributes]]
 + [[Examples]]

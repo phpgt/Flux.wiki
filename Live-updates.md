@@ -40,6 +40,16 @@ That keeps the behaviour simple:
 - one background fetch per due poll
 - multiple live targets refreshed from the same returned document
 
+## Visibility and idle pages
+
+Polling considers live targets that intersect the viewport. If all targets are off-screen, or the tab is hidden, Flux stops its polling timer. When a target becomes visible again, an overdue update uses one request; Flux does not replay missed polling intervals.
+
+A request already in progress may finish. Its response is only passed to the live renderer for targets that are still active at that point. Ordinary form submissions and link requests continue to follow the user's interaction.
+
+Visibility uses IntersectionObserver, including clipping by scrolling containers. It measures geometric intersection, so it does not detect a covering element or zero opacity. Browsers without IntersectionObserver keep polling connected targets while the tab is visible.
+
+See [[Performance]] for the scheduling rules and repeatable browser measurements.
+
 ## Live targets can update early
 
 Live regions are not limited to their polling interval. If another Flux interaction already downloads a fresh HTML document, such as a form submission or link navigation, Flux also applies matching live updates from that document.
