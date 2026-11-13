@@ -6,6 +6,7 @@
 + [[Link navigation]]
 + [[Live updates]]
 + [[Autosave and background submits]]
++ [[Submit queue]]
 + [[Drag order]]
 + [[CSS properties]]
 + [[Time and date]]

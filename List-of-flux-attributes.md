@@ -99,6 +99,10 @@ Attach background submission to the containing `<button>`'s form.
 
 Attach background navigation to an anchor element.
 
+### `data-flux="submit-queue"`
+
+On a form, enable background submission with one request at a time. Repeated clicks are ignored. During autosave, one different action can wait for the server-rendered form. Fields are held while a request runs, then restored. A waiting action uses the refreshed fields and tokens and passes normal validation; failed requests cancel it. Combine with `auto` to also replace the form itself: `data-flux="auto submit-queue"`. See [[Submit queue]].
+
 ### `data-flux="autosave"`
 
 Attach change-driven background submission to the containing form. This directive must be placed on a `<button>`, and Flux hides that button automatically.

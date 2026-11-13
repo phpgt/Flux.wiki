@@ -31,6 +31,10 @@ Flux hides the autosave button with its injected stylesheet, then listens for ch
 
 This takes our plain HTML save button and converts it to an automatic autosave when JavaScript is running.
 
+## Coordinating requests
+
+Add `data-flux="submit-queue"` to the form to prevent overlapping requests and retain one different submit action during autosave until the response has rendered. Combine it with `auto` when the form should replace itself. See [[Submit queue]] for preview-and-save examples, field states and failure handling.
+
 ## Attribute-only refreshes
 
 Sometimes the content of an element doesn't need changing, but the element's attributes do. For that, we can use `update-attributes`:
