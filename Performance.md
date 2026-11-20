@@ -20,7 +20,7 @@ Flux does not pause a playing video or audio track. Its palette sampler can be i
 
 Inner updates initialise the replacement children and keep the existing root. They do not register the discarded root from the parsed response. Dialogs share a close listener and keep focus targets in a WeakMap. Removed live targets release their observer subscriptions and refresh history. CSS declarations release their last owner immediately, including while no animation frames can run in a hidden tab.
 
-Debug logging is disabled by default. Enable it explicitly with `FluxConfig.debug` before loading Flux, as shown in [[JavaScript hooks and debugging]]. Browser consoles may retain logged objects independently of application references.
+Debug logging is disabled by default. Enable it explicitly by importing `@phpgt/flux/debug` before loading Flux, as shown in [[JavaScript hooks and debugging]]. Browser consoles may retain logged objects independently of application references.
 
 ## Running a browser profile
 

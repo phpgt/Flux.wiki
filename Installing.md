@@ -34,15 +34,17 @@ If we are not bundling JavaScript, we can serve the built file directly from `no
 
 ## Turn on debug mode when developing Flux itself
 
-There is no runtime configuration object for normal usage, but there is a debug export that enables internal logging:
+Import the debug entry point before the usual Flux entry point to enable internal logging:
 
 ```js
-// Add this FluxDebug line above your usual import to enable debug mode.
-import { FluxDebug } from "@phpgt/flux";
+// Add this line before your usual import to enable debug mode.
+import "@phpgt/flux/debug";
 import "@phpgt/flux";
 ```
 
-With that import in place, Flux logs extra detail to the console while it initialises and reattaches behaviour.
+Importing the named `FluxDebug` export alone does not enable logging.
+
+With the debug entry point imported first, Flux logs extra detail to the console while it initialises and reattaches behaviour.
 
 > [!INFO]
 > Flux inserts a `<style id="flux-style">` tag when it starts, for minimal hiding/showing of controlled elements. In the browser tests, that is used as the signal that initialisation has completed.
