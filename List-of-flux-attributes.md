@@ -87,6 +87,14 @@ Poll the current page URL and replace only the contents of the element.
 
 Like `live`, this can also update early from another Flux response.
 
+### `data-flux="offline-ready"`
+
+On `html`, enable offline navigation for our public site. Flux registers a service worker, checks the current page in the background, and tries an archive before falling back to crawling internal links. We need to serve the worker file on our own origin first. See [[Offline navigation]] for setup and configuration.
+
+### `data-flux="refresh"`
+
+Mark an element for replacement after an offline page check when `html` has `data-flux-offline-updates="refresh"`. The default mode keeps fresh content for the next visit instead. Matching uses an ID when present, otherwise XPath position, and the matching live element must also declare `refresh`. We can combine this with other commands, such as `data-flux="update refresh"`.
+
 ### `data-flux="update-attributes"`
 
 Refresh just the element attributes from the matching element in the returned document.
@@ -168,6 +176,30 @@ Flux hides the `order` input, the `do` button, and any containing labels, then a
 ### Moving between lists
 
 Add an input named `parent` to the ordering form and `data-flux-drag-parent` to each destination container. Flux submits the destination's value along with the zero-based order. `data-flux-drag-handle` on the item or its container changes the handle text. See the [board example](https://github.com/PhpGt/Flux/blob/master/examples/components/board.php).
+
+## Offline navigation attributes
+
+These settings belong on `html`, alongside `data-flux="offline-ready"`. Times are whole milliseconds, starting at zero; crawl limits are positive whole numbers. Invalid numeric values use the defaults. See [[Offline navigation]] for examples and the archive format.
+
+| Attribute | Default | Purpose |
+| --- | --- | --- |
+| `data-flux-offline-updates` | `next-visit` | Keep fresh HTML for the next visit, or use `refresh` to also update marked elements |
+| `data-flux-offline-delay` | `2000` | Minimum delay before archive or crawler work |
+| `data-flux-offline-refresh-delay` | `2000` | Delay before checking the current page |
+| `data-flux-offline-archive` | `offline-bundle.json` within scope | Archive URL |
+| `data-flux-offline-archive-interval` | `3600000` | Minimum time between successful imports; `0` checks every visit |
+| `data-flux-offline-worker` | `/flux-sw.js` | Worker script URL on our own origin |
+| `data-flux-offline-scope` | `/` | Public application path, ending in `/` |
+| `data-flux-offline-max-pages` | `200` | Maximum page URLs queued per crawl, including the starting page |
+| `data-flux-offline-max-resources` | `1000` | Maximum total URLs queued per crawl, including assets |
+
+### `data-flux-network-status`
+
+Flux maintains this attribute on `html` when we use `offline-ready`; we do not need to set it ourselves. It follows the browser's `navigator.onLine` value, using `online` or `offline`, even when service workers are unavailable. We can select it in CSS with `html[data-flux-network-status="offline"]`, or read `document.documentElement.dataset.fluxNetworkStatus` in JavaScript. An `online` value does not guarantee that our server is reachable.
+
+### `data-flux-offline-ignore`
+
+On an anchor, leave that link out of crawler discovery. A later ordinary visit to the URL can still be cached if it meets the public URL policy. Links with `rel="nofollow"` or `download` are also excluded from discovery.
 
 ## Rate and timing attributes
 

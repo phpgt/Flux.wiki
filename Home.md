@@ -15,6 +15,7 @@ In this guide, we will start with a simple form, then steadily add more of Flux'
 - Scoped page updates using `data-flux` directives.
 - Link navigation without a full-page refresh.
 - Live polling regions that keep themselves up to date.
+- [[Offline navigation]] with instantly available public pages and optional refreshes of important information.
 - Autosave, attribute refreshes, and request rate limiting.
 - Drag-and-drop ordering backed by ordinary server-side form handling.
 - CSS properties for measurements, controls, interaction history, and media colours.

@@ -5,6 +5,7 @@
 + [[Coordinating multiple updates]]
 + [[Link navigation]]
 + [[Live updates]]
++ [[Offline navigation]]
 + [[Autosave and background submits]]
 + [[Submit queue]]
 + [[Drag order]]

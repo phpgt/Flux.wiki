@@ -2,6 +2,8 @@ Live regions let us keep server-rendered HTML fresh by polling the current page 
 
 [`examples/components/polling.php`](https://github.com/PhpGt/Flux/blob/master/examples/components/polling.php) shows the pattern with a clock that is rendered on the server and refreshed every five seconds.
 
+If we want pages to appear immediately from a local cache, then check for changes once in the background, we can use [[Offline navigation]]. Its `refresh` command lets us update selected information after that check; `live` is for regions that need repeated polling.
+
 ## The simplest live region
 
 ```html

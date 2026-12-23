@@ -32,6 +32,12 @@ If we are not bundling JavaScript, we can serve the built file directly from `no
 <script type="module" src="/flux.js" defer></script>
 ```
 
+## Make our site available offline
+
+If we want to opt in to [[Offline navigation]], we also need to serve the built `dist/flux-sw.js` file as `/flux-sw.js` on our own origin, with a JavaScript content type. With npm, we can copy it from `node_modules/@phpgt/flux/dist/flux-sw.js` during deployment.
+
+We then add `data-flux="offline-ready"` to `html`. Flux registers the worker for us. The [[offline navigation]] guide covers HTTPS requirements, archive downloads, crawling and the available settings.
+
 ## Turn on debug mode when developing Flux itself
 
 Import the debug entry point before the usual Flux entry point to enable internal logging:
